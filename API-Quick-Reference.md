@@ -222,10 +222,3 @@ Before integrating API automation:
 4. capture error payloads in logs
 5. avoid destructive actions without operator confirmation
 
-## 14) Recommended API Workflow for New Integrators
-
-1. explore `/api` catalog on the running environment
-2. list read-only endpoints first
-3. test target-scoped endpoints with explicit target ID
-4. add mutating endpoints only after role/permission review
-5. document fallback behavior and retries
