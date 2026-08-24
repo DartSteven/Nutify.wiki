@@ -45,6 +45,14 @@ Use when:
 
 - you need SMTP-based notifications and report delivery
 
+Authentication rules:
+
+- authenticated SMTP requires both Username and Password
+- auth-less relays require both fields to remain blank; Nutify sends `auth off`
+- From Email is independent from Username and remains available for relay aliases
+- a config can be selected by Event Matrix and Reporter even when Username is blank
+- partial credentials are rejected instead of silently attempting the wrong auth mode
+
 ### Ntfy Provider
 
 ![Provider Ntfy](assets/system/03-provider-ntfy.png)
@@ -69,6 +77,10 @@ Use when:
 
 - you need machine-to-machine event/report integrations
 
+Webhook provider records contain endpoint, payload, and authentication settings.
+Event enablement is controlled only by the target Event Matrix in Notify. API
+responses mask saved passwords/Bearer tokens; runtime sends the decrypted value.
+
 Provider checklist:
 
 1. provider is saved
@@ -86,6 +98,10 @@ What to configure:
 - which provider(s) this target should use
 - event/channel routing behavior for this target
 
+The Event Matrix is the canonical routing source for Mail, Ntfy, Telegram, and
+Webhook in both Single and Multi profiles. Enabling a provider alone does not
+route events; select it on the event row and enable that channel.
+
 Validation:
 
 - trigger a test event and confirm delivery per selected channel
@@ -101,6 +117,7 @@ What to configure:
 - report generation behavior for this target
 - delivery channel(s)
 - schedule and timing context
+- rolling period presets: `Last 7 Days`, `Last 30 Days`, and `Last 12 Months`
 
 Validation:
 
@@ -117,6 +134,22 @@ Why this matters:
 
 - timezone and currency context affect chart/report interpretation
 - nominal power and formulas influence computed insights shown in reports
+
+## 7.1) Optional Script Actions
+
+Script Actions can run a saved shell script for a target event or battery
+threshold, for example an SSH-based shutdown workflow.
+
+Behavior:
+
+- conditions are target-scoped and evaluated after each successful poll
+- a matching action runs once while the condition remains active
+- it rearms only after status or threshold recovery
+- `OL DISCHRG` is not treated as On Battery without an explicit NUT battery state
+- execution has a 30-second timeout and does not inherit application secrets
+
+Use an unprivileged script, a restricted SSH key, fixed destinations, and an
+idempotent shutdown command. Test the script from the UI before enabling it.
 
 ## 8) End-to-End Validation Checklist (Per Target)
 
@@ -186,6 +219,11 @@ Check:
 2. provider is enabled
 3. provider is attached in target Notify
 4. active target was correct during save
+5. event row channel is enabled, not only the provider itself
+
+For an auth-less SMTP relay, verify Username and Password are both blank and
+From Email is a relay-accepted sender. For a webhook, verify the saved provider
+is selected in Event Matrix; legacy provider-level `notify_*` flags are not used.
 
 ### Report generated but not delivered
 
@@ -202,6 +240,12 @@ Check:
 1. topbar target before save
 2. provider labels to avoid confusion
 3. notify/reporter entries per target
+
+### Provider test succeeds but real events do not send
+
+Check Event Matrix routing first. Real events use the same target-scoped matrix
+in Single and Multi profiles. If no event is recorded, investigate NUT state and
+polling; if the event is recorded but delivery is absent, inspect channel logs.
 
 ## 14) Security and Reliability Practices
 

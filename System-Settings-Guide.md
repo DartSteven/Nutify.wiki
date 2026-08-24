@@ -55,12 +55,22 @@ Use for:
 - SMTP server identity and auth
 - sender/delivery configuration
 
+Auth-less relays are supported: leave both Username and Password blank. Nutify
+uses `auth off`, and From Email remains independent from Username. Supplying only
+one credential is rejected. No-auth configs remain selectable in Notify and
+Reporter using recipient, sender, or SMTP server as their display label.
+
 Typical operations:
 
 - add mailbox config
 - edit credentials
 - enable/disable profile
 - set default profile
+
+Event routing does not live in the webhook provider record. Select the provider
+and enable the channel for each event in target-scoped Notify/Event Matrix.
+Saved API responses mask passwords and Bearer tokens; tests and runtime dispatch
+use the encrypted secret internally.
 - test delivery path
 
 ### Provider -> Ntfy
@@ -166,6 +176,13 @@ What you can do:
 - generate helper scripts
 - remove removable targets
 
+Editing polling, timezone, currency, retention, display metadata, location, or
+enablement does not require a new connection test. A test is required for new
+targets and when UPS identifier, host, port, or NUT mode changes.
+
+For `snmp-ups`, NUT Manager/setup supports SNMPv1/v2c community auth and all
+SNMPv3 security levels: `noAuthNoPriv`, `authNoPriv`, and `authPriv`.
+
 Use this tab for fleet inventory and target operations.
 
 ### 5.3 Advanced -> System Diagnostics
@@ -224,6 +241,20 @@ Best practices:
 - avoid shared credentials between operators
 - rotate passwords periodically
 
+If the administrator password is lost, use **Forgot Password** on the login
+screen. Recovery requires the administrator username, a new password, and the
+same runtime `SECRET_KEY` stored in `.env`. Attempts are rate-limited and only
+administrator accounts can be recovered.
+
+The administrator-only **Authentication** tab configures UI-managed OpenID
+Connect through Save, Discover, Browser Test, and Enable stages. Environment-
+managed deployments display masked read-only state. OIDC-only accounts show
+`oidc` as authentication source. Their local password and role cannot be
+edited: provider groups control role at each login, while an administrator can
+still disable or delete the account. Keep one tested local administrator.
+See [OpenID Connect SSO Guide](OpenID-Connect-SSO-Guide) and
+[OIDC Guided Setup](OIDC-Guided-Setup).
+
 ## 7) Database Tab
 
 ![Database](assets/system/11-database.png)
@@ -257,7 +288,7 @@ What you can do:
 
 - enable/disable logging areas
 - set verbosity level
-- include/exclude Werkzeug/JS logs
+- include/exclude HTTP Access Logs and JS logs
 - filter/search/paginate
 - download or clear logs intentionally
 
@@ -285,6 +316,8 @@ What you can do:
 Why it matters:
 
 - keeps dashboards and formulas consistent across heterogeneous UPS payloads
+- rejects automatic mappings with incompatible metric dimensions, such as a
+  runtime threshold being mapped as a battery charge threshold
 
 ## 10) Operations Tab
 

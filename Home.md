@@ -57,8 +57,14 @@ The most important rule:
 6. [Sidebar Data Pages Guide](Sidebar-Data-Pages-Guide)
 7. [Reports and Notifications End-to-End Guide](Reports-and-Notifications-End-to-End-Guide)
 8. [System Settings Complete Guide](System-Settings-Guide)
-9. [Troubleshooting Guide (By Symptom)](Troubleshooting-Guide)
-10. [API Quick Reference](API-Quick-Reference)
+9. [OpenID Connect SSO Guide](OpenID-Connect-SSO-Guide)
+10. [OIDC Guided Setup](OIDC-Guided-Setup)
+11. [Troubleshooting Guide (By Symptom)](Troubleshooting-Guide)
+12. [API Quick Reference](API-Quick-Reference)
+13. [Releases and Verification](Releases-and-Verification)
+<!-- NUTIFY_CURRENT_RELEASE_LINK_START -->
+14. [Version 0.3.0 Release Notes](Release-Notes-0.3.0)
+<!-- NUTIFY_CURRENT_RELEASE_LINK_END -->
 
 ## Beginner Learning Paths
 
@@ -110,8 +116,13 @@ If you are completely new, do this in order:
 - [Sidebar Data Pages Guide](Sidebar-Data-Pages-Guide)
 - [Reports and Notifications End-to-End Guide](Reports-and-Notifications-End-to-End-Guide)
 - [System Settings Complete Guide](System-Settings-Guide)
+- [OpenID Connect SSO Guide](OpenID-Connect-SSO-Guide)
+- [OIDC Guided Setup](OIDC-Guided-Setup)
+- [OIDC Environment Configuration](OIDC-Environment-Configuration)
+- [OIDC Provider Examples](OIDC-Provider-Examples)
+- [OIDC Security and Troubleshooting](OIDC-Security-and-Troubleshooting)
 - [Troubleshooting Guide (By Symptom)](Troubleshooting-Guide)
 - [API Quick Reference](API-Quick-Reference)
 - [Docker Compose Guide](Docker-Compose-Guide)
-
-
+- [Releases and Verification](Releases-and-Verification)
+- [Release history](https://github.com/DartSteven/Nutify/blob/main/changelog.md)

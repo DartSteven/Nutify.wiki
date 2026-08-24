@@ -14,7 +14,16 @@
 
 #### Administration
 - [System Settings Complete Guide](System-Settings-Guide)
+- [OpenID Connect SSO Guide](OpenID-Connect-SSO-Guide)
+- [OIDC Guided Setup](OIDC-Guided-Setup)
+- [OIDC Environment Configuration](OIDC-Environment-Configuration)
+- [OIDC Provider Examples](OIDC-Provider-Examples)
+- [OIDC Security and Troubleshooting](OIDC-Security-and-Troubleshooting)
 - [Troubleshooting Guide (By Symptom)](Troubleshooting-Guide)
 
 #### Reference
 - [API Quick Reference](API-Quick-Reference)
+- [Releases and Verification](Releases-and-Verification)
+<!-- NUTIFY_CURRENT_RELEASE_LINK_START -->
+- [Version 0.3.0 Release Notes](Release-Notes-0.3.0)
+<!-- NUTIFY_CURRENT_RELEASE_LINK_END -->

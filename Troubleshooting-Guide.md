@@ -156,6 +156,18 @@ Fix path:
 - reattach provider in target Notify config
 - trigger a test event and recheck delivery
 
+Auth-less SMTP:
+
+- leave both Username and Password blank
+- set an accepted From Email address
+- confirm the saved config appears in the event row selector
+
+Webhook:
+
+- provider Test validates transport only
+- real delivery also requires that provider on the target Event Matrix row
+- do not use legacy provider-level `notify_*` fields
+
 ## 10) Symptom: Reports Are Not Delivered or Missing
 
 Typical signs:
@@ -175,6 +187,9 @@ Fix path:
 - fix channel config first
 - rerun on-demand report once
 - then validate scheduled delivery on next run
+
+For long windows, use the built-in rolling presets. `Last 7 Days`, `Last 30
+Days`, and `Last 12 Months` use target-local time and optimized rollups.
 
 ## 11) Symptom: Sidebar or TopBar Actions Do Not React
 
@@ -223,13 +238,20 @@ Typical signs:
 
 Quick checks:
 
-1. compose includes USB/device mounts and privileges
-2. host sees UPS USB device
-3. no other service holds exclusive access to UPS
+1. host sees the UPS device
+2. `/dev/bus/usb` exists inside the container
+3. startup logs include `USB runtime access configured for device group GID ...`
+4. no other service holds exclusive access to the UPS
 
 Fix path:
 
-- restore correct compose hardware mappings
+- use the base Compose USB mapping; do not add privileged mode or host `/dev`
+- if automatic group detection fails, set `NUTIFY_USB_GID` to the numeric group
+  owning the host USB node and recreate the container
+- never use GID `0`; assign the UPS to a dedicated host udev group with mode
+  `0660` when its node is owned by `root:root`
+- use the optional hardware override only for a stable serial/non-USB path
+- use host NUT + Network Client mode when Docker cannot expose Linux USB devices
 - stop conflicting UPS service on host if needed
 - retry auto-detect and then manual fallback if needed
 
@@ -247,10 +269,53 @@ Quick checks:
 
 Fix path:
 
-- reset credentials via admin workflow when available
+- use **Forgot Password** and prove access with the persistent runtime
+  `SECRET_KEY` from `.env`
 - keep auth enabled for normal operation
+- for OIDC failures, open `/auth/login?local=1`, then verify exact issuer,
+  callback URI, authorized groups, and username collisions using the
+  [OpenID Connect SSO Guide](OpenID-Connect-SSO-Guide)
 
-## 15) Logs: What to Capture Before Asking for Help
+## 15) Symptom: False Communication or Battery Events
+
+Typical signs:
+
+- a short query failure appears as repeated `COMMBAD`/`COMMOK`
+- `ONBATT` or `LOWBATT` appears while NUT still reports `OL` or `OL CHRG`
+
+Current Nutify debounces communication failures per target and only applies a
+numeric low-charge fallback while NUT explicitly reports On Battery. If false
+events persist, capture consecutive polling logs, raw `ups.status`, active target,
+and exact event timestamps. Do not treat `battery.charge.low` as current charge.
+
+## 16) Symptom: TopBar Metrics Missing Behind Reverse Proxy
+
+Quick checks:
+
+1. proxy forwards `Host`, `X-Forwarded-Host`, and `X-Forwarded-Proto`
+2. proxy supports WebSocket upgrade for Socket.IO
+3. public origin is listed exactly in `SOCKETIO_ALLOWED_ORIGINS` when required
+
+Wildcards are rejected. Nutify falls back to authenticated HTTP snapshots every
+five seconds while Socket.IO is unavailable.
+
+## 17) Symptom: SNMPv3 Driver Not Connected
+
+If logs contain `snmp_open: Unknown host (auto)`, the SNMP endpoint is missing.
+Select `snmp-ups`, enter the UPS hostname/IP in **UPS Host/IP**, and verify
+`ups.conf` contains `port = "<UPS address>"`. `auto` is only valid for local
+device drivers. **Local NUT Server Address** is not the UPS address.
+
+Check selected security level and matching fields:
+
+- `noAuthNoPriv`: security name only
+- `authNoPriv`: security name, auth protocol, auth password
+- `authPriv`: auth fields plus privacy protocol and privacy password
+
+Also confirm Docker uses `/usr/lib/nut/snmp-ups`, endpoint access is allowed, and
+the UPS supports the chosen protocol algorithms.
+
+## 18) Logs: What to Capture Before Asking for Help
 
 Always capture:
 
@@ -260,7 +325,7 @@ Always capture:
 4. relevant log excerpt (first real error, not only follow-up noise)
 5. recent change done before failure
 
-## 16) Escalation Template (Copy/Paste)
+## 19) Escalation Template (Copy/Paste)
 
 Use this template when opening an issue:
 
@@ -277,7 +342,7 @@ Logs (first error): <paste>
 Tried already: <checks/fixes performed>
 ```
 
-## 17) Prevention Checklist
+## 20) Prevention Checklist
 
 - keep provider catalog clean and tested
 - keep target naming consistent

@@ -245,8 +245,23 @@ Remote connection fields:
 Local/manual fields:
 
 - **UPS Driver**: NUT driver binding
-- **Port**: local port (`auto` for USB in common setups)
-- **Server Address**: local server address context
+- **Port/Device**: `auto` for USB or a local device path for serial drivers
+- **UPS Host/IP**: replaces Port/Device when a network driver is selected; enter
+  the UPS network management hostname/IP and never `auto`
+- **Local NUT Server Address**: address of Nutify's local NUT service, normally
+  `127.0.0.1`; this is not the SNMP UPS address
+
+SNMP fields when `snmp-ups` is selected:
+
+- SNMPv1/v2c: community
+- SNMPv3: security level and security name
+- `authNoPriv`: authentication protocol and password
+- `authPriv`: authentication plus privacy protocol and password
+
+Only fields required by the selected SNMP version/security level are rendered
+into `ups.conf`. The UPS Host/IP is rendered as `port` because this is how NUT
+network drivers define their endpoint. Do not enter placeholder credentials for
+an unused mode.
 
 ## 12) Auto-Detect Behavior (How to Use It Correctly)
 
@@ -259,7 +274,8 @@ When choosing auto-detect:
 
 If no device appears:
 
-- check USB permissions and host visibility
+- check host visibility and the scoped device/host-NUT deployment described in
+  the Docker Compose guide
 - confirm no other service is exclusively owning the device
 - switch to manual configuration if needed
 
@@ -279,6 +295,13 @@ Review checklist:
 - topology matches physical/remote architecture
 - naming is correct (`display` vs `identifier`)
 - hosts/ports/credentials are verified
+
+The final test validates the complete configuration, not only the form fields.
+Nutify temporarily starts configured local drivers, queries remote targets, and
+waits for every target to report a usable `ups.status`. Startup states such as
+`WAIT` or `NOCOMM` are retried and are never accepted as success. If a ready UPS
+does not expose `ups.realpower.nominal`, the Wizard asks for its rated Watts;
+the prompt is not shown while the driver is still initializing.
 
 ## 14) Step 6 - Complete and Restart
 
