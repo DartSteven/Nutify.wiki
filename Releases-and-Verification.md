@@ -16,6 +16,7 @@ Each Nutify release provides:
 
 - `docker-compose.yaml`
 - `docker-compose.oidc.yaml`
+- `docker-compose.proxy-auth.yaml`
 - `docker-compose.hardware.yaml`
 - `.env.example`
 - a ready-to-extract Compose bundle ZIP
@@ -49,7 +50,7 @@ that release. Do not deploy it.
 Every push and pull request installs backend dependencies on supported Python
 versions, compiles the Python source, imports critical runtime packages, audits
 frontend dependencies, runs ESLint, builds React, checks shell syntax, and
-validates the base, OIDC, and direct hardware Compose profiles. Publishing a
+validates the base, OIDC, reverse-proxy, and direct hardware Compose profiles. Publishing a
 GitHub Release triggers an additional asset checksum verification job.
 
 See [CONTRIBUTING.md](https://github.com/DartSteven/Nutify/blob/main/CONTRIBUTING.md)

@@ -16,6 +16,7 @@ It helps you:
 - manage notifications and report delivery
 - tune formulas and business metrics for power/energy analysis
 - manage NUT and target inventory from a guided UI
+- install Nutify as an app and receive notifications in the browser
 
 ## Who This Wiki Is For
 
@@ -63,7 +64,7 @@ The most important rule:
 12. [API Quick Reference](API-Quick-Reference)
 13. [Releases and Verification](Releases-and-Verification)
 <!-- NUTIFY_CURRENT_RELEASE_LINK_START -->
-14. [Version 0.3.0 Release Notes](Release-Notes-0.3.0)
+14. [Version 0.4.0 Release Notes](Release-Notes-0.4.0)
 <!-- NUTIFY_CURRENT_RELEASE_LINK_END -->
 
 ## Beginner Learning Paths

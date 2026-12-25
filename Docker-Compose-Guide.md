@@ -1,7 +1,7 @@
 # Docker Compose Guide
 
 <!-- NUTIFY_WIKI_CURRENT_VERSION_START -->
-This page documents the secure Compose profiles shipped with Nutify `0.3.0`.
+This page documents the secure Compose profiles shipped with Nutify `0.4.0`.
 <!-- NUTIFY_WIKI_CURRENT_VERSION_END -->
 The default profile supports remote NUT servers and directly attached USB HID
 UPS devices. Stable serial or non-USB device paths use an explicit scoped
@@ -164,6 +164,33 @@ read-only, requires HTTPS, requires an explicit administrator group, and keeps
 `OIDC_ALLOW_ALL_USERS=false`. Local recovery remains available at
 `/auth/login?local=1`.
 
+### Advanced: Sign-In Through a Reverse Proxy
+
+Repository override: `docker-compose.proxy-auth.yaml`
+
+Use this profile when Pangolin, Authelia, Authentik, oauth2-proxy, Cloudflare
+Access, or Tailscale already signs users in before they reach Nutify:
+
+```dotenv
+PROXY_AUTH_TRUSTED_CIDRS=172.30.0.2/32
+PROXY_AUTH_PRESET=pangolin
+PROXY_AUTH_ADMIN_GROUP=nutify-admins
+PROXY_AUTH_USER_GROUP=nutify-users
+```
+
+```bash
+docker compose \
+  -f docker-compose.yaml \
+  -f docker-compose.proxy-auth.yaml \
+  up -d
+```
+
+Nutify trusts the identity headers only from the listed addresses. List the
+proxy alone, make sure it removes the same headers from client requests, and do
+not publish port `5050` where clients could bypass it. **System ->
+Authentication** shows the active settings and the address your connection
+comes from.
+
 ## 6) Open Nutify
 
 Then open `http://<host>:5050` and complete the setup wizard.
@@ -270,8 +297,12 @@ Rollback by restoring the previous image tag and running `docker compose up -d`.
 Validate login, target connectivity, Event Matrix routes, and report delivery
 after either operation.
 
-Nutify `0.3.0` is not database-compatible with previous releases. A clean
-instance directory is required when crossing that boundary.
+Version `0.4.0` keeps the settings and history of `0.3.0`. Keep the same
+`SECRET_KEY`: saved passwords and tokens cannot be read with another one. Before
+going back to `0.3.0`, restore the backup taken before the update.
+
+Versions before `0.3.0` are not database-compatible. A clean instance directory
+is required when crossing that boundary.
 
 ## 11) First-Run Validation
 

@@ -232,7 +232,8 @@ Common target fields:
 
 - **Target Display Name**: friendly UI label
 - **UPS Identifier**: NUT key used by `upsc`
-- **Target Timezone**: rendering/report timezone for target analytics
+- **Target Timezone**: rendering/report timezone for target analytics; the time
+  zone of the browser is proposed
 - **Target Currency**: cost rendering context
 - **Polling Interval**: target refresh cadence (seconds)
 

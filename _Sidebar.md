@@ -25,5 +25,5 @@
 - [API Quick Reference](API-Quick-Reference)
 - [Releases and Verification](Releases-and-Verification)
 <!-- NUTIFY_CURRENT_RELEASE_LINK_START -->
-- [Version 0.3.0 Release Notes](Release-Notes-0.3.0)
+- [Version 0.4.0 Release Notes](Release-Notes-0.4.0)
 <!-- NUTIFY_CURRENT_RELEASE_LINK_END -->

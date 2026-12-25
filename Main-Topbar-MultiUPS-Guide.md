@@ -33,13 +33,32 @@ TopBar includes:
 - battery percentage
 - load percentage
 - power value
-- local clock display
+- date and clock in the time zone of the active target; the zone is shown when
+  it differs from the one of the browser
 - CPU and RAM indicators
-- action icons (theme, multi-ups, settings, logout)
+- action icons (appearance, multi-ups, settings, logout)
 
 Interpretation rule:
 
 - these values belong to the current active target unless explicitly marked as global
+
+### Appearance
+
+The palette icon opens the appearance settings. The choice is stored in the
+browser in use.
+
+- **Interface**: `Classic`, `Next`, or `Console`
+- **Color**: `Light` or `Dark`
+
+`Console` is a compact interface with the pages in a bar at the top instead of
+the sidebar. Its Home has two views:
+
+- **Dashboard**: values of today with their trend, health of the UPS and its
+  services, power, cost, load of the last 7 days, and recent events
+- **Status**: runtime if the mains fails now, energy of the last 30 days, mains
+  voltage today, a comparison of the last two weeks, and events day by day
+
+The screenshots in this wiki show the `Classic` interface.
 
 ## 4) Active Target Selector (Core Behavior)
 
@@ -125,7 +144,8 @@ Use for:
 
 Use for:
 
-- target-specific timezone, currency, nominal power, and formulas
+- target-specific timezone, currency, nominal power, cost per kWh, CO₂ factor,
+  and electricity prices by period
 
 ## 9) Golden Rule for Context-Safe Changes
 

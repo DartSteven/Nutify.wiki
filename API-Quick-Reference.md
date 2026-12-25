@@ -129,6 +129,24 @@ Operational note:
 
 - values may be target-scoped depending on active target and endpoint behavior
 
+### Device, energy, and overview
+
+- `GET /api/overview`: summary of one UPS, used by the Console home
+- `GET /api/device/details`: battery, outlets, timers, and management card
+- `GET /api/device/trends`: history of the values reported by the UPS
+- `POST /api/device/profile`: values entered by hand (`admin`)
+- `GET /api/energy/tariff`, `POST /api/energy/tariff`: prices by period (`admin`)
+- `GET /api/energy/rate`: price in force now
+- `GET /api/energy/comparisons`: current and previous periods
+
+### UPS commands and variables
+
+- `GET /api/upscmd/list`
+- `POST /api/upscmd/execute`: `command` and an optional `extra` delay in seconds;
+  requires the Command permission
+- `GET /api/upsrw/list`
+- `POST /api/upsrw/set` (`admin`)
+
 ## 7) NUT Service Control APIs
 
 - `GET /api/nut/status`
@@ -149,7 +167,16 @@ Access:
 - `GET/POST/DELETE /api/webhook/*`
 - Mail settings routes under `/api/settings/mail*`
 
+- `GET/POST /api/notifications/options`: delay and browser events of a target
+
 These are admin-protected and should not be exposed without session control.
+
+Browser notification devices (`session`; users see only their own devices):
+
+- `GET /api/webpush/status`
+- `POST /api/webpush/subscriptions`
+- `DELETE /api/webpush/subscriptions/<id>`
+- `POST /api/webpush/subscriptions/<id>/test`
 
 ## 9) Remapper APIs
 

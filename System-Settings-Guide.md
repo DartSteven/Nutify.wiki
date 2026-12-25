@@ -27,11 +27,13 @@ System tabs:
 
 - Provider
 - Advanced
+- Authentication
 - Admin
 - Database
 - Log
 - Remapper
 - Operations
+- App
 - About
 
 Recommended mental grouping:
@@ -39,6 +41,7 @@ Recommended mental grouping:
 - channel/admin maintenance: Provider, Admin
 - runtime/NUT lifecycle: Advanced, Remapper, Operations
 - observability/health: Log, Database
+- this browser and its notifications: App
 - reference: About
 
 ## 4) Provider Tab (Global Notification Catalog)
@@ -66,12 +69,12 @@ Typical operations:
 - edit credentials
 - enable/disable profile
 - set default profile
+- test delivery path
 
 Event routing does not live in the webhook provider record. Select the provider
 and enable the channel for each event in target-scoped Notify/Event Matrix.
 Saved API responses mask passwords and Bearer tokens; tests and runtime dispatch
 use the encrypted secret internally.
-- test delivery path
 
 ### Provider -> Ntfy
 
@@ -215,6 +218,7 @@ Purpose:
 Available behavior:
 
 - choose 24H or AM/PM format
+- choose the date format, or hide the date
 
 Note:
 
@@ -254,6 +258,9 @@ edited: provider groups control role at each login, while an administrator can
 still disable or delete the account. Keep one tested local administrator.
 See [OpenID Connect SSO Guide](OpenID-Connect-SSO-Guide) and
 [OIDC Guided Setup](OIDC-Guided-Setup).
+
+The same tab shows the settings of the reverse-proxy sign-in when it is enabled
+through the environment. See the [Docker Compose Guide](Docker-Compose-Guide).
 
 ## 7) Database Tab
 
@@ -356,7 +363,51 @@ Use it to:
 - confirm build/version context
 - check release notes and project references
 
-## 12) Weekly / Monthly Maintenance Routine
+## 12) App Tab and Prices by Period
+
+### App
+
+**Language and Dates** applies to the browser in use:
+
+- **Language**: the language of the browser, English, or Simplified Chinese.
+  Texts without a translation stay in English, and so do the setup wizard,
+  advanced NUT settings, messages, and reports.
+- **Date in the top bar**: format of the date, or hidden.
+
+**Install Nutify** opens Nutify in its own window or from the Home Screen of a
+phone. If no button is shown, use the browser menu: Install app, or Add to Home
+Screen.
+
+**Browser Notifications** registers this device to receive UPS events, also when
+Nutify is closed:
+
+1. open Nutify through HTTPS
+2. on iPhone and iPad, first add Nutify to the Home Screen and open it from there
+3. choose **Enable on this device** and allow notifications
+4. use **Test** in the device list
+5. an administrator chooses the events in the **Browser** column of the Notify tab
+
+Users manage their own devices; administrators can manage all of them.
+
+### 12.1 PowerFlow -> Prices by Period
+
+Electricity prices are target-scoped. Select the target in the TopBar, then open
+`Settings -> PowerFlow`.
+
+1. set **Cost per kWh**: it is used outside every period
+2. enable **Use different prices by period**
+3. add a period with its price, hours, weekdays, and months
+4. save
+
+Rules:
+
+- periods are checked from top to bottom and the first match applies
+- equal start and end times cover the whole day
+- **Special days** give a date a day type, such as `holiday`; a period with the
+  same day type applies on those dates
+- past costs are recalculated with the new prices
+
+## 13) Weekly / Monthly Maintenance Routine
 
 Weekly:
 
@@ -377,7 +428,7 @@ After infrastructure changes:
 2. check Remapper for new vendor key suggestions
 3. confirm notifications still route correctly
 
-## 13) Common Mistakes and Prevention
+## 14) Common Mistakes and Prevention
 
 Mistake: editing raw NUT files without backup.
 
@@ -395,7 +446,7 @@ Mistake: deleting logs before exporting evidence.
 
 - prevention: download logs first, clean later
 
-## 14) New Admin First-Day Checklist
+## 15) New Admin First-Day Checklist
 
 1. confirm server identity and profile metadata
 2. confirm provider catalog integrity

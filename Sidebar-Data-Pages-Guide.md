@@ -25,6 +25,15 @@ Correct sequence:
 
 If target context is wrong, page interpretation is wrong.
 
+In the `Console` interface the same pages are in the bar at the top. On phones
+the `Classic` sidebar becomes a bar at the bottom.
+
+Two rules apply to every page:
+
+- a value that the UPS does not report is left out or shown as missing, never as 0
+- live charts draw only readings received from the UPS, so they start empty and
+  fill up; an interruption of the connection leaves a gap
+
 ## 2) Read vs Write Pages (Important)
 
 Read-oriented pages:
@@ -60,6 +69,15 @@ Main components:
 Documentation date reference:
 
 - `2026-03-07`
+
+### Period Comparison
+
+The **Period Comparison** table shows energy, cost, average load, and CO₂ of the
+current and previous day, week, month, and year.
+
+Costs use the cost per kWh of the target, or its **Prices by Period** when they
+are enabled in PowerFlow. See
+[Prices by Period](System-Settings-Guide#121-powerflow---prices-by-period).
 
 ### Drill-down Modal 1 (Bar -> Hourly Window)
 
@@ -97,6 +115,10 @@ How to read quickly:
 - look for repeated spikes or long high-load plateaus
 - cross-check with nominal power assumptions
 
+Below the main chart, the page adds a chart for each power, load, efficiency,
+current, and frequency value reported by the UPS, and the state of its outlets. An outlet can be
+switched here when the UPS supports it; otherwise it is marked **Not switchable**.
+
 ## 5) Battery Page
 
 ![Battery (Day 2026-03-07)](assets/sidebar_pages/05-battery-page-2026-03-07.png)
@@ -113,6 +135,13 @@ How to use operationally:
 - detect unusual oscillations in charge/runtime
 - review battery indicators before maintenance windows
 
+### Battery Details
+
+This card shows type, installation date, manufacture date, charger, and last
+self-test. When the UPS does not report a value or reports a wrong one, an
+administrator can enter it with **Edit**. Leave a field empty to use the value
+reported by the UPS.
+
 ## 6) Voltage Page
 
 ![Voltage (Day 2026-03-07)](assets/sidebar_pages/06-voltage-page-2026-03-07.png)
@@ -128,6 +157,9 @@ Use case:
 - detect line instability and transfer-risk patterns
 - validate high/low transfer settings with real behavior
 
+Charts for voltage, current, and frequency are added for every value reported by
+the UPS.
+
 ## 7) UPS Info Page
 
 ![UPS Info](assets/sidebar_pages/07-ups-info-page.png)
@@ -142,6 +174,10 @@ Typical fields:
 - firmware and driver context
 - battery technical properties
 - transfer and nominal settings
+- delays and running timers
+- management card: description and serial number, which can be entered by hand
+  when the UPS shortens them
+- temperature and humidity charts, when reported
 
 Use this page for:
 
@@ -161,6 +197,13 @@ Safety rule:
 
 - commands can alter UPS behavior and may affect workload continuity
 
+Good to know:
+
+- commands always act on the active target, including a UPS on a remote NUT server
+- only commands reported by the UPS are accepted
+- commands that support a delay accept it in seconds; leave it empty for the default
+- the user needs the Command permission
+
 Documentation note:
 
 - in this wiki capture, no execution button was pressed
@@ -177,6 +220,12 @@ Purpose:
 Safety rule:
 
 - writable variables can alter behavior and thresholds
+
+Good to know:
+
+- variables with a fixed list of values are edited from that list, and the
+  allowed range is shown and checked
+- a change refused by the NUT server is reported as failed
 
 Documentation note:
 

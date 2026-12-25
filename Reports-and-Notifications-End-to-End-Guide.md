@@ -81,6 +81,11 @@ Webhook provider records contain endpoint, payload, and authentication settings.
 Event enablement is controlled only by the target Event Matrix in Notify. API
 responses mask saved passwords/Bearer tokens; runtime sends the decrypted value.
 
+### Browser Notifications
+
+Browser notifications need no provider. Register each device in `System -> App`,
+then enable the **Browser** column of the event in Notify. HTTPS is required.
+
 Provider checklist:
 
 1. provider is saved
@@ -97,6 +102,16 @@ What to configure:
 
 - which provider(s) this target should use
 - event/channel routing behavior for this target
+- **Notification Delay**: seconds to wait before sending, from 0 to 300
+
+A condition that ends within the delay, such as a one-second power dip, is
+recorded in Events but not sent. Low battery, shutdown, and forced shutdown are
+always sent at once.
+
+Besides power, battery, and communication events, the matrix includes forced
+shutdown, output off, overload, bypass, alarm, calibration, ECO mode, voltage
+trim, and voltage boost. Except for forced shutdown, these also notify when they
+end.
 
 The Event Matrix is the canonical routing source for Mail, Ntfy, Telegram, and
 Webhook in both Single and Multi profiles. Enabling a provider alone does not
@@ -124,6 +139,18 @@ Validation:
 - run one on-demand report first
 - then confirm scheduled delivery behavior
 
+### Reports Page
+
+The **Reports** page (`/reports`) also creates reports:
+
+- **Generate or Send Report**: choose a preset or two dates, then use
+  **Generate Preview** to read the report in the page or **Send Report** to mail it
+- **Schedule Reports**: choose modules, weekdays, time, period, and mail
+  configuration; the period can be a preset or a fixed date range
+
+Dates and times use the time zone of the UPS. Values that the UPS does not report
+are left out of the report.
+
 ## 7) Step D - Validate PowerFlow Context
 
 Open PowerFlow for same target.
@@ -134,6 +161,7 @@ Why this matters:
 
 - timezone and currency context affect chart/report interpretation
 - nominal power and formulas influence computed insights shown in reports
+- prices by period change the costs shown in charts and reports
 
 ## 7.1) Optional Script Actions
 
@@ -224,6 +252,18 @@ Check:
 For an auth-less SMTP relay, verify Username and Password are both blank and
 From Email is a relay-accepted sender. For a webhook, verify the saved provider
 is selected in Event Matrix; legacy provider-level `notify_*` flags are not used.
+
+If the event is in Events but was not sent, also check **Notification Delay**: a
+condition shorter than the delay is recorded without a message.
+
+### Browser notification not received
+
+Check:
+
+1. Nutify is open through HTTPS
+2. the device is listed in `System -> App` and its **Test** succeeds
+3. the **Browser** column is enabled for the event on the correct target
+4. the operating system allows notifications for the browser
 
 ### Report generated but not delivered
 

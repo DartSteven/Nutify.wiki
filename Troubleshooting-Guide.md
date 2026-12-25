@@ -135,6 +135,8 @@ Quick checks:
 Fix path:
 
 - set correct values per target in PowerFlow
+- installations created before `0.4.0` may still use `UTC`, which the wizard used
+  to propose: the TopBar clock then shows `UTC` next to the time
 - validate by reloading a chart page and checking labels/tooltips
 
 ## 9) Symptom: Notifications Are Not Delivered
@@ -161,6 +163,15 @@ Auth-less SMTP:
 - leave both Username and Password blank
 - set an accepted From Email address
 - confirm the saved config appears in the event row selector
+
+Notification Delay:
+
+- a condition shorter than the delay set in Notify is recorded but not sent
+
+Browser:
+
+- HTTPS is required; on iPhone and iPad, open Nutify from the Home Screen
+- register the device in `System -> App` and enable the **Browser** column
 
 Webhook:
 
@@ -287,6 +298,10 @@ Current Nutify debounces communication failures per target and only applies a
 numeric low-charge fallback while NUT explicitly reports On Battery. If false
 events persist, capture consecutive polling logs, raw `ups.status`, active target,
 and exact event timestamps. Do not treat `battery.charge.low` as current charge.
+
+If a page shows no card for a value, the UPS does not report it: Nutify leaves it
+out instead of showing 0. Check the raw payload in `System -> Advanced ->
+System Diagnostics`.
 
 ## 16) Symptom: TopBar Metrics Missing Behind Reverse Proxy
 

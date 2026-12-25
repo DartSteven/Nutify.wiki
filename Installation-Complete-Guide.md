@@ -60,6 +60,9 @@ Do not remove these casually, they contain runtime state/config.
 3. pull and restart services
 4. validate login, target list, and dashboards
 
+Data from version `0.3.0` is kept. Versions before `0.3.0` need a clean
+installation. See [Update and Rollback](Docker-Compose-Guide#10-update-and-rollback).
+
 ## 7) Quick Validation Commands
 
 Docker status:
@@ -90,3 +93,4 @@ If installation looks healthy but UI behavior is wrong:
 3. verify one stable target on dashboard
 4. configure providers in `System -> Provider`
 5. configure per-target Notify/Reporter
+6. optionally install Nutify as an app from `System -> App` (HTTPS required)
